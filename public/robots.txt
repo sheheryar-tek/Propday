@@ -1,0 +1,5 @@
+# PropDay compliance site.
+# Crawling stays OPEN on purpose: search engines must be able to read the
+# noindex tag and X-Robots-Tag header. Do NOT add Disallow or a Sitemap line.
+User-agent: *
+Allow: /

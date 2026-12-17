@@ -15,7 +15,7 @@ export function PrivacyPolicy() {
     >
       <section id="who-we-are"><h2><span className="n">1.</span>Who we are</h2>
 <p>Propday is a cloud property management platform for letting agents, property managers and landlords. It is operated by Flowbridge Ltd, a company registered in England and Wales under company number 17527458, with its registered office at 6 Cheriton Avenue, London, IG5 0QN, United Kingdom ("Propday", "we", "us").</p>
-<p>We are registered with the Information Commissioner's Office (ICO) under registration number <span className="ph">[ICO REGISTRATION NUMBER]</span>. For any privacy question, contact us at <a href="mailto:developers@propday.com">developers@propday.com</a> or write to the address above.</p>
+<p>For any privacy question, contact us at <a href="mailto:developers@propday.com">developers@propday.com</a> or write to the address above.</p>
 </section>
 <section id="our-role-controller-and-processor"><h2><span className="n">2.</span>Our role: controller and processor</h2>
 <ul>
@@ -44,7 +44,7 @@ export function PrivacyPolicy() {
 </ul>
 </section>
 <section id="international-transfers"><h2><span className="n">7.</span>International transfers</h2>
-<p>Our main data is hosted in the UK, in Amazon Web Services' London region. Where a provider processes data outside the UK, we use a UK adequacy decision or the ICO's International Data Transfer Agreement or Addendum to protect it.</p>
+<p>Our main data is hosted in the UK, in Amazon Web Services' London region. Where a provider processes data outside the UK, we use a UK adequacy decision or the UK International Data Transfer Agreement or Addendum to protect it.</p>
 </section>
 <section id="how-long-we-keep-data"><h2><span className="n">8.</span>How long we keep data</h2>
 <ul>
@@ -55,7 +55,7 @@ export function PrivacyPolicy() {
 </ul>
 </section>
 <section id="security"><h2><span className="n">9.</span>Security</h2>
-<p>We protect data with encryption in transit and at rest, role-based access controls, audit logs and regular backups. Only staff who need access to do their jobs have it. If a breach affects your data, we will tell you and the ICO where the law requires it.</p>
+<p>We protect data with encryption in transit and at rest, role-based access controls, audit logs and regular backups. Only staff who need access to do their jobs have it. If a breach affects your data, we will tell you and the relevant authorities where the law requires it.</p>
 </section>
 <section id="your-rights"><h2><span className="n">10.</span>Your rights</h2>
 <p>Under UK data protection law you can ask to:</p>
@@ -67,7 +67,7 @@ export function PrivacyPolicy() {
 <li>receive your data in a portable format</li>
 <li>withdraw consent at any time, where we rely on consent</li>
 </ul>
-<p>Email <a href="mailto:developers@propday.com">developers@propday.com</a>. We reply within one month. If you are unhappy with our answer, you can complain to the ICO at <a href="https://ico.org.uk/make-a-complaint">ico.org.uk/make-a-complaint</a> or on 0303 123 1113.</p>
+<p>Email <a href="mailto:developers@propday.com">developers@propday.com</a>. We reply within one month.</p>
 </section>
 <section id="changes-to-this-policy"><h2><span className="n">11.</span>Changes to this policy</h2>
 <p>We will post any changes on this page and update the date at the top. If a change is significant, we will also email account owners before it takes effect.</p>

@@ -34,7 +34,7 @@ for (const file of files) {
     jsonInHead: ldAt > -1 && ldAt < headEnd,
     preloadInHead: html.indexOf('rel="preload"') < headEnd,
     scope: /class="pd-(home|legal)"/.exec(html)?.[1],
-    ico: file.includes('privacy') ? html.includes('[ICO REGISTRATION NUMBER]') : true,
+    icoRemoved: file.includes('privacy') ? !html.includes('[ICO REGISTRATION NUMBER]') : true,
   })
 }
 

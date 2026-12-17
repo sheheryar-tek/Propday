@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { PageHead } from '../../components/PageHead'
-import { useHashScroll } from '../../hooks/useHashScroll'
 import { useLegalToc } from '../../hooks/useLegalToc'
 import '../../styles/legal.css'
 
@@ -30,11 +29,10 @@ export function LegalPage({
   toc,
   children,
 }: LegalPageProps) {
-  useHashScroll()
   useLegalToc()
   return (
     <>
-      <PageHead scope="pd-legal" title={title} description={description} ogDescription={ogDescription} canonical={canonical} claude={claude} jsonLd={jsonLd} />
+      <PageHead scope="pd-legal" darkTop title={title} description={description} ogDescription={ogDescription} canonical={canonical} claude={claude} jsonLd={jsonLd} />
       <main id="main">
         <div className="hero"><div className="wrap">
           <ol className="crumbs"><li><Link to="/">Home</Link></li><li>Legal</li><li>{heading}</li></ol>

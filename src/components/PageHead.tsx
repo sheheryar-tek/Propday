@@ -9,6 +9,8 @@ type PageHeadProps = {
   canonical: string
   claude: string
   jsonLd: string
+  darkTop?: boolean
+  bodyId?: string
 }
 
 export function PageHead({
@@ -19,16 +21,18 @@ export function PageHead({
   canonical,
   claude,
   jsonLd,
+  darkTop = false,
+  bodyId,
 }: PageHeadProps) {
-  usePageScope(scope)
+  usePageScope(scope, darkTop, bodyId)
+  const bodyClass = darkTop ? `${scope} dark-top` : scope
   return (
     <Head>
       <html lang="en-GB" className={scope} />
-      <body className={scope} />
+      <body id={bodyId} className={bodyClass} />
       <title>{title}</title>
       <meta name="claude:search" content={claude} />
       <meta name="description" content={description} />
-      <meta name="robots" content="noindex, nofollow, noarchive" />
       <link rel="canonical" href={canonical} />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="PropDay" />

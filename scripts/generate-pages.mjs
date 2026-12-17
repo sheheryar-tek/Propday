@@ -1,12 +1,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const sourceRoot = 'C:\\Users\\Super\\Downloads\\propday-site (1)\\propday-site'
+const sourceRoot = 'C:\\propday\\propday-site-new'
 const outRoot = 'C:\\propday\\src'
 
 const routes = new Map([
   ['index.html', '/'],
   ['../index.html', '/'],
+  ['about.html', '/about'],
+  ['../about.html', '/about'],
+  ['contact.html', '/contact'],
+  ['../contact.html', '/contact'],
   ['privacy-policy.html', '/legal/privacy-policy'],
   ['terms-and-conditions.html', '/legal/terms-and-conditions'],
   ['refund-policy.html', '/legal/refund-policy'],
@@ -17,6 +21,32 @@ const routes = new Map([
   ['legal/refund-policy.html', '/legal/refund-policy'],
   ['legal/fair-usage-policy.html', '/legal/fair-usage-policy'],
   ['legal/cookie-policy.html', '/legal/cookie-policy'],
+])
+
+const attrNames = new Map([
+  ['class', 'className'],
+  ['for', 'htmlFor'],
+  ['tabindex', 'tabIndex'],
+  ['readonly', 'readOnly'],
+  ['maxlength', 'maxLength'],
+  ['minlength', 'minLength'],
+  ['autocomplete', 'autoComplete'],
+  ['autofocus', 'autoFocus'],
+  ['novalidate', 'noValidate'],
+  ['referrerpolicy', 'referrerPolicy'],
+  ['allowfullscreen', 'allowFullScreen'],
+  ['stroke-width', 'strokeWidth'],
+  ['stroke-linecap', 'strokeLinecap'],
+  ['stroke-linejoin', 'strokeLinejoin'],
+  ['stroke-miterlimit', 'strokeMiterlimit'],
+  ['fill-rule', 'fillRule'],
+  ['clip-rule', 'clipRule'],
+  ['clip-path', 'clipPath'],
+])
+
+const booleanAttrs = new Set([
+  'open', 'hidden', 'checked', 'disabled', 'required', 'allowFullScreen', 'noValidate',
+  'readOnly', 'autoFocus', 'multiple', 'selected', 'muted', 'controls', 'loop', 'autoPlay', 'default',
 ])
 
 function decodeEntities(value) {
@@ -36,7 +66,7 @@ function visibleText(html) {
 }
 
 function mapHref(href, page) {
-  if (href.startsWith('mailto:') || href.startsWith('http://') || href.startsWith('https://')) return null
+  if (href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('http://') || href.startsWith('https://')) return null
   if (href === '#') return null
   if (href.startsWith('#') && page !== 'home') return null
   if (href.startsWith('#')) return `/${href}`
@@ -54,24 +84,54 @@ function styleToJsx(style) {
   for (const part of style.split(';')) {
     if (!part.trim()) continue
     const idx = part.indexOf(':')
-    const key = part.slice(0, idx).trim().replace(/-([a-z])/g, (_, c) => c.toUpperCase())
+    let key = part.slice(0, idx).trim()
     const val = part.slice(idx + 1).trim()
-    decls.push(`${key}: ${JSON.stringify(val)}`)
+    if (key.startsWith('--')) decls.push(`'${key}': ${JSON.stringify(val)}`)
+    else {
+      key = key.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
+      decls.push(`${key}: ${JSON.stringify(val)}`)
+    }
   }
   return `style={{ ${decls.join(', ')} }}`
 }
 
 function toJsxAttrs(attrs) {
-  return attrs
-    .replace(/\sclass=/g, ' className=')
-    .replace(/\sfor=/g, ' htmlFor=')
-    .replace(/\sstroke-width=/g, ' strokeWidth=')
-    .replace(/\sstroke-linecap=/g, ' strokeLinecap=')
-    .replace(/\sstroke-linejoin=/g, ' strokeLinejoin=')
-    .replace(/\sstyle="([^"]*)"/g, (_, style) => ` ${styleToJsx(style)}`)
+  let next = attrs.replace(/\sstyle="([^"]*)"/g, (_, style) => ` ${styleToJsx(style)}`)
+  next = next.replace(/(^|\s)([^\s="'{]+)(?==)/g, (full, space, name) => {
+    const mapped = attrNames.get(name)
+    return mapped ? `${space}${mapped}` : full
+  })
+  let out = ''
+  let quote = ''
+  let i = 0
+  while (i < next.length) {
+    const ch = next[i]
+    if (quote) {
+      out += ch
+      if (ch === quote) quote = ''
+      i++
+      continue
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch
+      out += ch
+      i++
+      continue
+    }
+    const match = next.slice(i).match(/^(\s+)([A-Za-z_][\w.-]*)(?=\s|$)/)
+    if (match) {
+      const name = attrNames.get(match[2]) || match[2]
+      out += booleanAttrs.has(name) ? `${match[1]}${name}` : `${match[1]}${name}=""`
+      i += match[0].length
+      continue
+    }
+    out += ch
+    i++
+  }
+  return out
 }
 
-const voidTags = new Set(['img', 'input', 'br', 'use', 'path', 'meta', 'link', 'source', 'wbr', 'area', 'col'])
+const voidTags = new Set(['img', 'input', 'br', 'use', 'path', 'meta', 'link', 'source', 'wbr', 'area', 'col', 'hr'])
 
 function convertTags(html) {
   return html.replace(/<([A-Za-z][\w:-]*)(\s[^>]*?)?\s*(\/?)>/g, (_, tag, attrs = '', close) => {
@@ -92,6 +152,13 @@ function replaceAnchors(html, page) {
   })
 }
 
+function wrapFaq(jsx) {
+  return jsx.replace(/<details(\s+open)?>([\s\S]*?)<\/details>/g, (_, open, inner) => {
+    const wrapped = inner.replace(/<p>([\s\S]*?)<\/p>/, '<div className="ans"><p>$1</p></div>')
+    return `<details${open || ''}>${wrapped}</details>`
+  })
+}
+
 function convertFragment(html, page) {
   let next = html.replace(/<!--[\s\S]*?-->/g, '')
   next = decodeEntities(next)
@@ -100,14 +167,14 @@ function convertFragment(html, page) {
   const before = visibleText(html)
   next = replaceAnchors(next, page)
   next = convertTags(next)
-  if (page === 'home') {
-    next = next.replace(/<details open>([\s\S]*?)<\/details>/, (_, inner) => `<StartOpenDetails>${inner}</StartOpenDetails>`)
-  }
+  next = next.replace(/style=\{\{([\s\S]*?)\}\}/g, (full, body) => body.includes("'--") ? `style={{${body}} as React.CSSProperties}` : full)
+  next = next.replace(/\s(tabIndex|rows)="(-?\d+)"/g, ' $1={$2}')
+  if (page === 'home') next = wrapFaq(next)
   const after = visibleText(next)
   if (before !== after) {
-    throw new Error(`Visible text changed for ${page}\n--- source ---\n${before.slice(0, 400)}\n--- jsx ---\n${after.slice(0, 400)}`)
+    throw new Error(`Visible text changed for ${page}\n--- source ---\n${before.slice(0, 500)}\n--- jsx ---\n${after.slice(0, 500)}`)
   }
-  return { jsx: next.trim(), usesLink: next.includes('<Link '), usesStartOpen: next.includes('<StartOpenDetails') }
+  return { jsx: next.trim(), usesLink: next.includes('<Link ') }
 }
 
 function attr(html, pattern) {
@@ -121,10 +188,27 @@ function write(file, contents) {
   fs.writeFileSync(file, contents)
 }
 
+function metaBlock(html) {
+  return {
+    title: attr(html, /<title>([\s\S]*?)<\/title>/),
+    description: attr(html, /<meta name="description" content="([\s\S]*?)">/),
+    ogDescription: attr(html, /<meta property="og:description" content="([\s\S]*?)">/),
+    canonical: attr(html, /<link rel="canonical" href="([^"]+)">/),
+    claude: attr(html, /<meta name="claude:search" content="([\s\S]*?)">/),
+    jsonLd: html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].trim(),
+  }
+}
+
+function pageFile({ component, mainName, metaName, cssImport, head }) {
+  return `import { PageHead } from '${cssImport.includes('legal') ? '../../components/PageHead' : '../components/PageHead'}'
+import { ${mainName} } from './${mainName.includes('Main') && component !== 'HomePage' ? component.toLowerCase() + '/' + mainName : ''}'
+`
+}
+
 const homeHtml = fs.readFileSync(path.join(sourceRoot, 'index.html'), 'utf8')
 const sprite = homeHtml.match(/<svg width="0"[\s\S]*?<\/svg>/)[0]
 const main = homeHtml.match(/<main id="main">[\s\S]*?<\/main>/)[0]
-const spriteJsx = convertFragment(sprite, 'home')
+const spriteJsx = convertFragment(sprite, 'sprite')
 const mainJsx = convertFragment(main, 'home')
 
 write(path.join(outRoot, 'components', 'SvgSprite.tsx'), `export function SvgSprite() {
@@ -134,29 +218,68 @@ write(path.join(outRoot, 'components', 'SvgSprite.tsx'), `export function SvgSpr
 }
 `)
 
-const mainImports = [
-  mainJsx.usesLink ? "import { Link } from 'react-router-dom'" : '',
-  mainJsx.usesStartOpen ? "import { StartOpenDetails } from '../../components/StartOpenDetails'" : '',
-].filter(Boolean).join('\n')
-
-write(path.join(outRoot, 'pages', 'home', 'HomeMain.tsx'), `${mainImports}
-
-export function HomeMain() {
+const homeImports = mainJsx.usesLink ? "import { Link } from 'react-router-dom'\n\n" : ''
+write(path.join(outRoot, 'pages', 'home', 'HomeMain.tsx'), `${homeImports}export function HomeMain() {
   return (
     ${mainJsx.jsx}
   )
 }
 `)
 
-write(path.join(outRoot, 'pages', 'home', 'meta.ts'), `export const homeMeta = {
-  title: ${JSON.stringify(attr(homeHtml, /<title>([\s\S]*?)<\/title>/))},
-  description: ${JSON.stringify(attr(homeHtml, /<meta name="description" content="([\s\S]*?)">/))},
-  ogDescription: ${JSON.stringify(attr(homeHtml, /<meta property="og:description" content="([\s\S]*?)">/))},
-  canonical: ${JSON.stringify(attr(homeHtml, /<link rel="canonical" href="([^"]+)">/))},
-  claude: ${JSON.stringify(attr(homeHtml, /<meta name="claude:search" content="([\s\S]*?)">/))},
-  jsonLd: ${JSON.stringify(homeHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].trim())},
+const homeMeta = metaBlock(homeHtml)
+write(path.join(outRoot, 'pages', 'home', 'meta.ts'), `export const homeMeta = ${JSON.stringify(homeMeta, null, 2)}
+`)
+
+write(path.join(outRoot, 'pages', 'HomePage.tsx'), `import { PageHead } from '../components/PageHead'
+import { SvgSprite } from '../components/SvgSprite'
+import { HomeMain } from './home/HomeMain'
+import { homeMeta } from './home/meta'
+import '../styles/home.css'
+
+export function HomePage() {
+  return (
+    <>
+      <PageHead scope="pd-home" bodyId="top" {...homeMeta} />
+      <SvgSprite />
+      <HomeMain />
+    </>
+  )
 }
 `)
+
+function writeMarketing(file, component, mainName, folder, darkTop) {
+  const html = fs.readFileSync(path.join(sourceRoot, file), 'utf8')
+  const body = html.match(/<main id="main">[\s\S]*?<\/main>/)[0]
+  const jsx = convertFragment(body, folder)
+  const imports = jsx.usesLink ? "import { Link } from 'react-router-dom'\n\n" : ''
+  write(path.join(outRoot, 'pages', folder, `${mainName}.tsx`), `${imports}export function ${mainName}() {
+  return (
+    ${jsx.jsx}
+  )
+}
+`)
+  const meta = metaBlock(html)
+  write(path.join(outRoot, 'pages', `${component}.tsx`), `import { PageHead } from '../components/PageHead'
+import { SvgSprite } from '../components/SvgSprite'
+import { ${mainName} } from './${folder}/${mainName}'
+import '../styles/home.css'
+
+const meta = ${JSON.stringify(meta, null, 2)}
+
+export function ${component}() {
+  return (
+    <>
+      <PageHead scope="pd-home" darkTop bodyId="top" {...meta} />
+      <SvgSprite />
+      <${mainName} />
+    </>
+  )
+}
+`)
+}
+
+writeMarketing('about.html', 'AboutPage', 'AboutMain', 'about', true)
+writeMarketing('contact.html', 'ContactPage', 'ContactMain', 'contact', true)
 
 const legalPages = [
   ['privacy-policy.html', 'PrivacyPolicy'],
@@ -173,18 +296,19 @@ for (const [file, component] of legalPages) {
   const articleJsx = convertFragment(article, 'legal')
   const tocJsx = convertFragment(toc, 'legal')
   const imports = articleJsx.usesLink || tocJsx.usesLink ? "import { Link } from 'react-router-dom'\n" : ''
+  const meta = metaBlock(html)
   write(path.join(outRoot, 'pages', 'legal', `${component}.tsx`), `${imports}import { LegalPage } from './LegalPage'
 
 export function ${component}() {
   return (
     <LegalPage
-      title={${JSON.stringify(attr(html, /<title>([\s\S]*?)<\/title>/))}}
+      title={${JSON.stringify(meta.title)}}
       heading={${JSON.stringify(attr(html, /<h1>([\s\S]*?)<\/h1>/))}}
-      description={${JSON.stringify(attr(html, /<meta name="description" content="([\s\S]*?)">/))}}
-      ogDescription={${JSON.stringify(attr(html, /<meta property="og:description" content="([\s\S]*?)">/))}}
-      canonical={${JSON.stringify(attr(html, /<link rel="canonical" href="([^"]+)">/))}}
-      claude={${JSON.stringify(attr(html, /<meta name="claude:search" content="([\s\S]*?)">/))}}
-      jsonLd={${JSON.stringify(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1].trim())}}
+      description={${JSON.stringify(meta.description)}}
+      ogDescription={${JSON.stringify(meta.ogDescription)}}
+      canonical={${JSON.stringify(meta.canonical)}}
+      claude={${JSON.stringify(meta.claude)}}
+      jsonLd={${JSON.stringify(meta.jsonLd)}}
       updated={${JSON.stringify(attr(html, /<span class="chip">([\s\S]*?)<\/span>/))}}
       toc={<>${tocJsx.jsx}</>}
     >
@@ -201,7 +325,7 @@ fs.copyFileSync(path.join(sourceRoot, 'assets', 'home.css'), path.join(outRoot, 
 fs.copyFileSync(path.join(sourceRoot, 'legal', 'assets', 'legal.css'), path.join(outRoot, 'styles', 'legal.css'))
 fs.copyFileSync(path.join(sourceRoot, 'assets', 'propday-mark.png'), path.join('C:\\propday', 'public', 'assets', 'propday-mark.png'))
 fs.copyFileSync(path.join(sourceRoot, 'assets', 'propday-logo.png'), path.join('C:\\propday', 'public', 'assets', 'propday-logo.png'))
+fs.copyFileSync(path.join(sourceRoot, 'robots.txt'), path.join('C:\\propday', 'public', 'robots.txt'))
+fs.copyFileSync(path.join(sourceRoot, 'site-config', '_headers'), path.join('C:\\propday', 'public', '_headers'))
 
-const cookieLine = homeHtml.split('\n').find((line) => line.includes('Cookies on PropDay') || line.includes('analytics cookies'))
 console.log('generated ok')
-console.log(cookieLine)

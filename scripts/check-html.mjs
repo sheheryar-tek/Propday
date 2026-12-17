@@ -4,6 +4,8 @@ import path from 'node:path'
 const dist = 'dist'
 const files = [
   'index.html',
+  'about.html',
+  'contact.html',
   'legal/privacy-policy.html',
   'legal/terms-and-conditions.html',
   'legal/refund-policy.html',

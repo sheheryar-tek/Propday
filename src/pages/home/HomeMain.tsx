@@ -256,7 +256,7 @@ export function HomeMain() {
 <details><summary>Does PropDay work with Xero?</summary><div className="ans"><p>Yes. PropDay syncs with Xero, so invoices and payments recorded in PropDay reach your accounts without re-keying.</p></div></details>
 <details><summary>Is PropDay suitable for HMOs and small landlords?</summary><div className="ans"><p>Yes. You can manage whole properties or individual units and rooms, so PropDay suits single lets, HMOs and growing portfolios as well as letting agencies.</p></div></details>
 <details><summary>Can I move my data from spreadsheets or another system?</summary><div className="ans"><p>Yes. Our team helps you import properties, units, tenancies and contacts during onboarding so you can start from your existing records.</p></div></details>
-<details><summary>How does PropDay handle data protection?</summary><div className="ans"><p>PropDay is built for UK GDPR. We act as your data processor under our <Link to="/legal/terms-and-conditions#customer-data">Data Processing Agreement</Link>, with role-based access for your team.</p></div></details>
+<details><summary>How does PropDay handle data protection?</summary><div className="ans"><p>PropDay is built for UK GDPR. We act as your data processor under our <Link to="/terms-and-conditions#customer-data">Data Processing Agreement</Link>, with role-based access for your team.</p></div></details>
 </div>
 </div>
 </section>

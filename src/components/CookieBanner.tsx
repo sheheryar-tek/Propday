@@ -18,7 +18,7 @@ export function CookieBanner() {
   return (
     <div className="cc" id="cc" role="dialog" aria-modal="false" aria-labelledby="cc-t" hidden={hidden}>
       <h2 id="cc-t">Cookies on PropDay</h2>
-      <p>We use essential cookies to make our site work. With your consent, we’d also like to use analytics cookies to understand how the site is used. Read our <Link to="/legal/cookie-policy">Cookie Policy</Link>.</p>
+      <p>We use essential cookies to make our site work. With your consent, we’d also like to use analytics cookies to understand how the site is used. Read our <Link to="/cookie-policy">Cookie Policy</Link>.</p>
       <fieldset hidden={!prefsOpen}><legend className="skip">Cookie categories</legend>
         <label><input type="checkbox" defaultChecked disabled /><span><b>Strictly necessary</b>Always on. Needed for security, sign-in and remembering your choices.</span></label>
         <label><input type="checkbox" id="cc-a" checked={analytics} onChange={(event) => setAnalytics(event.target.checked)} /><span><b>Analytics</b>Google Analytics 4, to see which pages help visitors.</span></label>

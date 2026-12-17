@@ -7,9 +7,9 @@ export function TermsAndConditions() {
       heading={"Terms & Conditions"}
       description={"The terms and conditions for businesses using Propday, the cloud property management platform operated by Flowbridge Ltd."}
       ogDescription={"The terms and conditions for businesses using Propday, the cloud property management platform operated by Flowbridge Ltd."}
-      canonical={"https://propday.com/legal/terms-and-conditions"}
+      canonical={"https://propday.com/terms-and-conditions"}
       claude={"PropDay legal page: Terms & Conditions. A purple-branded UK property management SaaS policy document with a sticky table of contents, numbered sections and tables. Also known as a legal notice or policy page."}
-      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Terms & Conditions\", \"url\": \"https://propday.com/legal/terms-and-conditions\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
+      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Terms & Conditions\", \"url\": \"https://propday.com/terms-and-conditions\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
       updated={"Last updated: 16 December 2026"}
       toc={<><li><a href="#definitions">1. Definitions</a></li><li><a href="#your-account">2. Your account</a></li><li><a href="#subscription-and-payment">3. Subscription and payment</a></li><li><a href="#using-the-service">4. Using the Service</a></li><li><a href="#customer-data">5. Customer Data</a></li><li><a href="#third-party-services-and-ai-features">6. Third-party services and AI features</a></li><li><a href="#availability-and-support">7. Availability and support</a></li><li><a href="#intellectual-property">8. Intellectual property</a></li><li><a href="#confidentiality">9. Confidentiality</a></li><li><a href="#liability">10. Liability</a></li><li><a href="#term-and-ending-the-agreement">11. Term and ending the agreement</a></li><li><a href="#changes-to-these-terms">12. Changes to these terms</a></li><li><a href="#general">13. General</a></li><li><a href="#contact">14. Contact</a></li></>}
     >

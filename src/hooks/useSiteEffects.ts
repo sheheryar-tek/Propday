@@ -40,7 +40,7 @@ export function useSiteEffects() {
     if (hash) {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    } else if (marketing || pathname.startsWith('/legal')) {
+    } else if (marketing || ['/privacy-policy', '/terms-and-conditions', '/refund-policy', '/fair-usage-policy', '/cookie-policy'].includes(pathname)) {
       window.scrollTo(0, 0)
     }
 

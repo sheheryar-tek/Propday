@@ -15,7 +15,7 @@ const meta = {
 export function AboutPage() {
   return (
     <>
-      <PageHead scope="pd-home" darkTop bodyId="top" {...meta} />
+      <PageHead scope="pd-home" darkTop bodyId="home" {...meta} />
       <SvgSprite />
       <AboutMain />
     </>

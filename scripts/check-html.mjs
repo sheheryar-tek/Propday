@@ -6,11 +6,11 @@ const files = [
   'index.html',
   'about.html',
   'contact.html',
-  'legal/privacy-policy.html',
-  'legal/terms-and-conditions.html',
-  'legal/refund-policy.html',
-  'legal/fair-usage-policy.html',
-  'legal/cookie-policy.html',
+  'privacy-policy.html',
+  'terms-and-conditions.html',
+  'refund-policy.html',
+  'fair-usage-policy.html',
+  'cookie-policy.html',
 ]
 
 for (const file of files) {

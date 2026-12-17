@@ -7,7 +7,7 @@ import '../styles/home.css'
 export function HomePage() {
   return (
     <>
-      <PageHead scope="pd-home" bodyId="top" {...homeMeta} />
+      <PageHead scope="pd-home" {...homeMeta} />
       <SvgSprite />
       <HomeMain />
     </>

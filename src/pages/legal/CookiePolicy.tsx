@@ -7,9 +7,9 @@ export function CookiePolicy() {
       heading={"Cookie Policy"}
       description={"How Flowbridge Ltd (Propday) uses cookies and similar technologies on propday.com and app.propday.com."}
       ogDescription={"How Flowbridge Ltd (Propday) uses cookies and similar technologies on propday.com and app.propday.com."}
-      canonical={"https://propday.com/legal/cookie-policy"}
+      canonical={"https://propday.com/cookie-policy"}
       claude={"PropDay legal page: Cookie Policy. A purple-branded UK property management SaaS policy document with a sticky table of contents, numbered sections and tables. Also known as a legal notice or policy page."}
-      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Cookie Policy\", \"url\": \"https://propday.com/legal/cookie-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
+      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Cookie Policy\", \"url\": \"https://propday.com/cookie-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
       updated={"Last updated: 16 December 2026"}
       toc={<><li><a href="#what-cookies-are">1. What cookies are</a></li><li><a href="#the-types-of-cookies-we-use">2. The types of cookies we use</a></li><li><a href="#cookies-on-our-sites">3. Cookies on our sites</a></li><li><a href="#your-choices">4. Your choices</a></li><li><a href="#third-party-cookies">5. Third-party cookies</a></li><li><a href="#changes-to-this-policy">6. Changes to this policy</a></li><li><a href="#contact">7. Contact</a></li></>}
     >

@@ -7,9 +7,9 @@ export function FairUsagePolicy() {
       heading={"Fair Usage Policy"}
       description={"Fair usage limits that keep the Propday service fast and reliable for every customer."}
       ogDescription={"Fair usage limits that keep the Propday service fast and reliable for every customer."}
-      canonical={"https://propday.com/legal/fair-usage-policy"}
+      canonical={"https://propday.com/fair-usage-policy"}
       claude={"PropDay legal page: Fair Usage Policy. A purple-branded UK property management SaaS policy document with a sticky table of contents, numbered sections and tables. Also known as a legal notice or policy page."}
-      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Fair Usage Policy\", \"url\": \"https://propday.com/legal/fair-usage-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
+      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Fair Usage Policy\", \"url\": \"https://propday.com/fair-usage-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
       updated={"Last updated: 16 December 2026"}
       toc={<><li><a href="#what-fair-use-means">1. What fair use means</a></li><li><a href="#usage-limits">2. Usage limits</a></li><li><a href="#what-is-not-allowed">3. What is not allowed</a></li><li><a href="#how-we-handle-excessive-use">4. How we handle excessive use</a></li><li><a href="#changes">5. Changes</a></li><li><a href="#questions">6. Questions</a></li></>}
     >

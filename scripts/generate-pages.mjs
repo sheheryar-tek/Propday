@@ -11,16 +11,16 @@ const routes = new Map([
   ['../about.html', '/about'],
   ['contact.html', '/contact'],
   ['../contact.html', '/contact'],
-  ['privacy-policy.html', '/legal/privacy-policy'],
-  ['terms-and-conditions.html', '/legal/terms-and-conditions'],
-  ['refund-policy.html', '/legal/refund-policy'],
-  ['fair-usage-policy.html', '/legal/fair-usage-policy'],
-  ['cookie-policy.html', '/legal/cookie-policy'],
-  ['legal/privacy-policy.html', '/legal/privacy-policy'],
-  ['legal/terms-and-conditions.html', '/legal/terms-and-conditions'],
-  ['legal/refund-policy.html', '/legal/refund-policy'],
-  ['legal/fair-usage-policy.html', '/legal/fair-usage-policy'],
-  ['legal/cookie-policy.html', '/legal/cookie-policy'],
+  ['privacy-policy.html', '/privacy-policy'],
+  ['terms-and-conditions.html', '/terms-and-conditions'],
+  ['refund-policy.html', '/refund-policy'],
+  ['fair-usage-policy.html', '/fair-usage-policy'],
+  ['cookie-policy.html', '/cookie-policy'],
+  ['legal/privacy-policy.html', '/privacy-policy'],
+  ['legal/terms-and-conditions.html', '/terms-and-conditions'],
+  ['legal/refund-policy.html', '/refund-policy'],
+  ['legal/fair-usage-policy.html', '/fair-usage-policy'],
+  ['legal/cookie-policy.html', '/cookie-policy'],
 ])
 
 const attrNames = new Map([
@@ -239,7 +239,7 @@ import '../styles/home.css'
 export function HomePage() {
   return (
     <>
-      <PageHead scope="pd-home" bodyId="top" {...homeMeta} />
+      <PageHead scope="pd-home" {...homeMeta} />
       <SvgSprite />
       <HomeMain />
     </>
@@ -269,7 +269,7 @@ const meta = ${JSON.stringify(meta, null, 2)}
 export function ${component}() {
   return (
     <>
-      <PageHead scope="pd-home" darkTop bodyId="top" {...meta} />
+      <PageHead scope="pd-home" darkTop bodyId="home" {...meta} />
       <SvgSprite />
       <${mainName} />
     </>

@@ -7,9 +7,9 @@ export function RefundPolicy() {
       heading={"Refund Policy"}
       description={"When Flowbridge Ltd (Propday) gives refunds on Propday monthly and annual subscriptions."}
       ogDescription={"When Flowbridge Ltd (Propday) gives refunds on Propday monthly and annual subscriptions."}
-      canonical={"https://propday.com/legal/refund-policy"}
+      canonical={"https://propday.com/refund-policy"}
       claude={"PropDay legal page: Refund Policy. A purple-branded UK property management SaaS policy document with a sticky table of contents, numbered sections and tables. Also known as a legal notice or policy page."}
-      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Refund Policy\", \"url\": \"https://propday.com/legal/refund-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
+      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Refund Policy\", \"url\": \"https://propday.com/refund-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
       updated={"Last updated: 16 December 2026"}
       toc={<><li><a href="#free-trial">1. Free trial</a></li><li><a href="#monthly-subscriptions">2. Monthly subscriptions</a></li><li><a href="#annual-subscriptions">3. Annual subscriptions</a></li><li><a href="#changing-plans">4. Changing plans</a></li><li><a href="#onboarding-data-migration-and-add-ons">5. Onboarding, data migration and add-ons</a></li><li><a href="#when-we-always-refund">6. When we always refund</a></li><li><a href="#consumers">7. Consumers</a></li><li><a href="#how-to-ask-for-a-refund">8. How to ask for a refund</a></li><li><a href="#your-data-after-cancellation">9. Your data after cancellation</a></li></>}
     >

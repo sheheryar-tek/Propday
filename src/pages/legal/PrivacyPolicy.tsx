@@ -7,9 +7,9 @@ export function PrivacyPolicy() {
       heading={"Privacy Policy"}
       description={"How Propday, operated by Flowbridge Ltd, collects, uses, shares and protects personal data under UK GDPR."}
       ogDescription={"How Propday, operated by Flowbridge Ltd, collects, uses, shares and protects personal data under UK GDPR."}
-      canonical={"https://propday.com/legal/privacy-policy"}
+      canonical={"https://propday.com/privacy-policy"}
       claude={"PropDay legal page: Privacy Policy. A purple-branded UK property management SaaS policy document with a sticky table of contents, numbered sections and tables. Also known as a legal notice or policy page."}
-      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Privacy Policy\", \"url\": \"https://propday.com/legal/privacy-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
+      jsonLd={"{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Privacy Policy\", \"url\": \"https://propday.com/privacy-policy\", \"inLanguage\": \"en-GB\", \"dateModified\": \"2026-12-16\", \"publisher\": {\"@type\": \"Organization\", \"name\": \"Flowbridge Ltd\", \"alternateName\": \"Propday\"}}"}
       updated={"Last updated: 16 December 2026"}
       toc={<><li><a href="#who-we-are">1. Who we are</a></li><li><a href="#our-role-controller-and-processor">2. Our role: controller and processor</a></li><li><a href="#the-data-we-collect">3. The data we collect</a></li><li><a href="#how-we-use-it-and-our-lawful-basis">4. How we use it and our lawful basis</a></li><li><a href="#ai-features">5. AI features</a></li><li><a href="#who-we-share-data-with">6. Who we share data with</a></li><li><a href="#international-transfers">7. International transfers</a></li><li><a href="#how-long-we-keep-data">8. How long we keep data</a></li><li><a href="#security">9. Security</a></li><li><a href="#your-rights">10. Your rights</a></li><li><a href="#changes-to-this-policy">11. Changes to this policy</a></li></>}
     >

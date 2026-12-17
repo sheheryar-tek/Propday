@@ -6,9 +6,9 @@ export const Header = memo(function Header() {
   const ref = useRef<HTMLElement>(null)
   const { pathname } = useLocation()
   const home = pathname === '/'
-  const legal = pathname.startsWith('/legal')
+  const legal = ['/privacy-policy', '/terms-and-conditions', '/refund-policy', '/fair-usage-policy', '/cookie-policy'].includes(pathname)
   useHeaderMenus(ref, true)
-  const homeTo = home ? '/#top' : '/'
+  const homeTo = home ? '/#home' : '/'
   return (
     <header className="top" ref={ref}><div className="wrap">
       <Link className="brand" to={homeTo} aria-label="PropDay home"><img src="/assets/propday-mark.png" alt="" width={34} height={34} />PropDay</Link>
